@@ -1,30 +1,27 @@
-import java.util.Stack;
-
 class Solution {
     public boolean isValid(String s) {
-
         Stack<Character> stack = new Stack<>();
+        Map<Character,Character> map  = new HashMap<>();
+        map.put(')', '(');
+        map.put('}', '{');
+        map.put(']', '[');
 
-        for (char ch : s.toCharArray()) {
+        for(int i = 0; i< s.length();i++){
+            char c = s.charAt(i);
 
-            if (ch == '(' || ch == '{' || ch == '[') {
-                stack.push(ch);
-            } else {
-
-                if (stack.isEmpty()) {
+            if(!map.containsKey(c)){
+                stack.push(c);
+            }else{
+                if(stack.isEmpty()){
                     return false;
                 }
-
-                char top = stack.pop();
-
-                if ((ch == ')' && top != '(') ||
-                    (ch == '}' && top != '{') ||
-                    (ch == ']' && top != '[')) {
+                if(stack.peek() == map.get(c)){
+                    stack.pop();
+                }else{
                     return false;
                 }
             }
-        }
-
+        } 
         return stack.isEmpty();
     }
 }
